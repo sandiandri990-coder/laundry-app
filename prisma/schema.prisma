@@ -1,0 +1,116 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Admin {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Settings {
+  id                 String   @id @default(cuid())
+  laundryName        String   @default("LaundryKu")
+  logo               String?
+  address            String   @default("")
+  whatsapp           String   @default("")
+  waTemplate         String   @default("Halo {{Nama}} ✅\n\nLaundry Anda telah selesai diproses dan siap diambil!\n\nNomor Invoice:\n{{Invoice}}\n\nStatus:\n✅ Siap Diambil\n\nSilakan datang ke laundry untuk mengambil cucian Anda.\n\n🔍 Cek detail di:\n{{LinkTracking}}\n\nTerima kasih!")
+  waTemplateOrder    String   @default("Halo {{Nama}} 👋\n\nTerima kasih telah menggunakan layanan kami!\n\nDetail Laundry Anda:\n🧾 Invoice: {{Invoice}}\n👕 Barang: {{Barang}}\n🛎️ Layanan: {{Layanan}}\n💰 Total: {{Total}}\n📅 Estimasi Selesai: {{Estimasi}}\n\nStatus saat ini: ⏳ Antrian\n\n🔍 Cek & Pantau proses laundry Anda secara langsung di:\n{{LinkTracking}}\n\nKami akan segera memproses laundry Anda. Terima kasih!")
+  waTemplateDicuci   String   @default("Halo {{Nama}} 🫧\n\nUpdate status laundry Anda:\n\n🧾 Invoice: {{Invoice}}\n\nStatus: 🫧 Sedang Dicuci\n\nLaundry Anda sedang dalam proses pencucian. Mohon ditunggu ya!\n\nTerima kasih.")
+  currency           String   @default("IDR")
+  timezone           String   @default("Asia/Jakarta")
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}
+
+model Customer {
+  id        String         @id @default(cuid())
+  name      String
+  whatsapp  String         @unique
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+  orders    LaundryOrder[]
+}
+
+model ServiceType {
+  id         String         @id @default(cuid())
+  name       String         @unique
+  price      Float          @default(0)
+  createdAt  DateTime       @default(now())
+  updatedAt  DateTime       @updatedAt
+  orders     LaundryOrder[]
+  orderItems OrderItem[]
+}
+
+model ItemType {
+  id         String         @id @default(cuid())
+  name       String         @unique
+  priceType  PriceType      @default(PER_KG)
+  price      Float          @default(0)
+  createdAt  DateTime       @default(now())
+  updatedAt  DateTime       @updatedAt
+  orders     LaundryOrder[]
+  orderItems OrderItem[]
+}
+
+model LaundryOrder {
+  id             String       @id @default(cuid())
+  invoiceNumber  String       @unique
+  customer       Customer     @relation(fields: [customerId], references: [id])
+  customerId     String
+  serviceType    ServiceType? @relation(fields: [serviceTypeId], references: [id], onDelete: SetNull)
+  serviceTypeId  String?
+  itemType       ItemType?    @relation(fields: [itemTypeId], references: [id], onDelete: SetNull)
+  itemTypeId     String?
+  items          OrderItem[]
+  packageName    String?      @default("Reguler (3 Hari)")
+  weight         Float?
+  quantity       Int?
+  totalPrice     Float        @default(0)
+  notes          String?
+  estimationDays Int          @default(1)
+  entryDate      DateTime     @default(now())
+  finishDate     DateTime
+  status         OrderStatus  @default(ANTRIAN)
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+}
+
+model OrderItem {
+  id            String       @id @default(cuid())
+  order         LaundryOrder @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  orderId       String
+  itemType      ItemType?    @relation(fields: [itemTypeId], references: [id], onDelete: SetNull)
+  itemTypeId    String?
+  serviceType   ServiceType? @relation(fields: [serviceTypeId], references: [id], onDelete: SetNull)
+  serviceTypeId String?
+  weight        Float?
+  quantity      Int?
+  price         Float        @default(0)
+  totalPrice    Float        @default(0)
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+}
+
+enum PriceType {
+  PER_KG
+  PER_UNIT
+}
+
+enum OrderStatus {
+  ANTRIAN
+  SEDANG_DICUCI
+  SIAP_DIAMBIL
+  SUDAH_DIAMBIL
+}
