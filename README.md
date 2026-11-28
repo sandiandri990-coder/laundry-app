@@ -1090,7 +1090,7 @@ npx tsx tests/api_backtest.ts
 - [x] Deep link tracking via URL parameter `?q=`
 - [x] Visual 3-step progress bar di tracking
 - [x] Responsive layout (sidebar desktop + bottom nav mobile)
-- [x] Automated testing suite (53 skenario test lulus 100%)
+- [x] Skrip automated testing tersedia (hasil test perlu dijalankan ulang pada lingkungan lokal)
 
 ### 🔮 Rencana Pengembangan
 
