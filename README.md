@@ -24,6 +24,48 @@ Pemilik/operator usaha laundry skala kecil-menengah yang ingin mendigitalisasi o
 
 ---
 
+## 📸 Tampilan Aplikasi
+
+Berikut beberapa tampilan dari aplikasi **Laundry Kusuma**.
+
+### Login dan Dashboard
+
+![Halaman Login](screenshots/Halaman%20login.png)
+
+![Dashboard Admin](screenshots/Halaman%20dasboard.png)
+
+### Manajemen Pesanan dan Pelanggan
+
+![Daftar Pesanan Laundry](screenshots/Halaman%20yg%20sedang%20dalam%20proses%20antri-siap%20diambil%20laundry.png)
+
+![Form Tambah Pesanan](screenshots/Menambahkan%20pesanan%20custumer.png)
+
+![Data Pelanggan](screenshots/Halaman%20pelanggan%20laundry.png)
+
+### Tarif dan Jenis Barang
+
+![Tarif dan Paket Laundry](screenshots/Halaman%20harga%20tarif%20atau%20paket%20laundry.png)
+
+![Jenis Barang Laundry](screenshots/Halaman%20item%20yg%20bisa%20dilaundry%20disini.png)
+
+![Tambah Jenis Barang](screenshots/Menmanbahkan%20item%20yg%20bisa%20di%20laundry%20disini.png)
+
+### Pendapatan dan Laporan
+
+![Halaman Pendapatan](screenshots/Halaman%20pendapatan.png)
+
+![Halaman Laporan](screenshots/Halaman%20Laporan.png)
+
+![Hasil Download Laporan PDF](screenshots/hasil%20download%20laporan%20pdf.png)
+
+### Tracking dan Notifikasi WhatsApp
+
+![Tracking Laundry Pelanggan](screenshots/Halaman%20Traking%20untuk%20custumer%20%20melihat%20sudah%20sampai%20mana%20laundry%20dikerjakan.png)
+
+![Contoh Chat Pemberitahuan ke Pelanggan](screenshots/Chat%20pemberitahuan%20ke%20custumer.png)
+
+---
+
 ## ✨ Features
 
 | # | Fitur | Deskripsi |
