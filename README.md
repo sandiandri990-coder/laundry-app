@@ -51,7 +51,7 @@ Pemilik/operator usaha laundry skala kecil-menengah yang ingin mendigitalisasi o
 | 21 | ✅ **Export PDF (Landscape)** | Dokumen PDF resmi tabel berwarna lengkap dengan logo header dan timestamp cetak |
 | 22 | ✅ **WhatsApp Gateway & Fallback** | Integrasi Fonnte API otomatis dengan fallback manual `wa.me` jika gateway offline |
 | 23 | ✅ **Kustomisasi Template WA Dinamis** | Template pesan di `/pengaturan` terhubung dinamis via interpolasi placeholder regex |
-| 24 | ✅ **Automated Backtest Suite** | 53 skenario pengujian otomatis mencakup unit, formula harga, database lifecycle, & HTTP API |
+| 24 | ✅ **Automated Backtest Suite** | Skrip pengujian otomatis untuk unit, formula harga, database lifecycle, & HTTP API |
 | 25 | ✅ **Responsive & Dark Glassmorphism** | UI modern dark mode dengan glassmorphism, responsive sidebar desktop & bottom nav mobile |
 
 ---
@@ -97,48 +97,47 @@ Pemilik/operator usaha laundry skala kecil-menengah yang ingin mendigitalisasi o
 
 ```mermaid
 flowchart TD
-    Customer["👤 Pelanggan\n(Tracking Publik)"]
-    Admin["🔑 Admin\n(Login Required)"]
+    Customer["Pelanggan - Tracking Publik"]
+    Admin["Admin - Login"]
 
-    subgraph NextJS["Next.js 15 App — App Router"]
-        direction TB
-        PublicPages["Halaman Publik\n/login • /tracking"]
-        AdminPages["Sidebar Desktop — 7 item navigasi + tombol Logout:\nDashboard • Laundry • Pelanggan • Jenis Barang • Pendapatan • Laporan • Pengaturan"]
-        Middleware["middleware.ts\n(Auth Guard)"]
-        APIRoutes["Route Handlers\n/api/*"]
+    subgraph NextJS["Next.js 15 App Router"]
+        PublicPages["Halaman Publik - Login dan Tracking"]
+        AdminPages["Halaman Admin - Dashboard dan Pengelolaan Laundry"]
+        Middleware["Middleware - Pemeriksaan Login"]
+        APIRoutes["API Route Handlers"]
     end
 
-    subgraph AuthLayer["Authentication Layer"]
-        NextAuth["NextAuth v5\nCredentials Provider"]
-        JWT["JWT Token\n(Session Strategy)"]
-        Bcrypt["bcryptjs\n(password hash verify)"]
+    subgraph AuthLayer["Autentikasi"]
+        NextAuth["NextAuth v5 - Credentials"]
+        JWT["JWT Session"]
+        Bcrypt["bcryptjs - Verifikasi Password"]
     end
 
-    subgraph DBLayer["Database Layer"]
-        PrismaClient["PrismaClient\n+ PrismaPg Adapter"]
+    subgraph DBLayer["Database"]
+        PrismaClient["Prisma Client dengan PostgreSQL Adapter"]
         PG[("PostgreSQL")]
     end
 
-    subgraph WA["WhatsApp Layer"]
-        WaGateway["wa-gateway.ts\nsendWhatsAppBackground()"]
-        Fonnte["Fonnte API\nhttps://api.fonnte.com/send"]
-        WaFallback["Fallback URL\nhttps://wa.me/..."]
+    subgraph WALayer["WhatsApp"]
+        WaGateway["WhatsApp Gateway"]
+        Fonnte["Fonnte API"]
+        WaFallback["Link WhatsApp wa.me"]
     end
 
-    Customer -->|GET /tracking| PublicPages
-    Admin -->|Browser Request| Middleware
-    Middleware -->|Unauthenticated| PublicPages
-    Middleware -->|Authenticated| AdminPages
-    PublicPages -->|fetch()| APIRoutes
-    AdminPages -->|fetch()| APIRoutes
-    APIRoutes -->|auth()| AuthLayer
+    Customer --> PublicPages
+    Admin --> Middleware
+    Middleware -->|Belum login| PublicPages
+    Middleware -->|Sudah login| AdminPages
+    PublicPages --> APIRoutes
+    AdminPages --> APIRoutes
+    APIRoutes --> NextAuth
     NextAuth --> Bcrypt
     NextAuth --> JWT
-    APIRoutes -->|prisma.*| PrismaClient
+    APIRoutes --> PrismaClient
     PrismaClient --> PG
     APIRoutes --> WaGateway
-    WaGateway -->|FONNTE_API_TOKEN ada| Fonnte
-    WaGateway -->|Token tidak ada / gagal| WaFallback
+    WaGateway -->|Token tersedia| Fonnte
+    WaGateway -->|Token tidak tersedia atau pengiriman gagal| WaFallback
 ```
 
 ### Penjelasan Komponen Arsitektur
@@ -263,7 +262,7 @@ laundry-app/
 
 | Requirement | Versi Minimum |
 |---|---|
-| Node.js | `>= 18.x` (LTS direkomendasikan) |
+| Node.js | `>= 20.19.0` (Node.js 22 LTS direkomendasikan) |
 | npm | `>= 9.x` |
 | PostgreSQL | `>= 14` |
 | Git | terbaru |
@@ -587,7 +586,7 @@ Konfigurasi identitas laundry dan template notifikasi WhatsApp.
 | 2 | WA Nota Awal | ShoppingBag |
 | 3 | WA Siap Diambil | CheckCircle |
 
-> ℹ️ **Integrasi Template Dinamis:** Template pesan yang dikustomisasi di halaman `/pengaturan` diproses secara dinamis menggunakan fungsi `buildWhatsAppMessage()` di [`lib/utils.ts`](file:///c:/Users/sandi/Downloads/Laundry/laundry-app/lib/utils.ts). Variabel seperti `{{Nama}}`, `{{Invoice}}`, `{{Barang}}`, `{{Layanan}}`, `{{Total}}`, `{{Estimasi}}`, dan `{{LinkTracking}}` otomatis diinterpolasi secara *case-insensitive*.
+> ℹ️ **Integrasi Template Dinamis:** Template pesan yang dikustomisasi di halaman `/pengaturan` diproses secara dinamis menggunakan fungsi `buildWhatsAppMessage()` di [`lib/utils.ts`](lib/utils.ts). Variabel seperti `{{Nama}}`, `{{Invoice}}`, `{{Barang}}`, `{{Layanan}}`, `{{Total}}`, `{{Estimasi}}`, dan `{{LinkTracking}}` otomatis diinterpolasi secara *case-insensitive*.
 
 ---
 
@@ -599,10 +598,11 @@ Aplikasi menggunakan **Fonnte** sebagai WhatsApp gateway melalui HTTP API.
 
 ### Trigger Notifikasi
 
-| Trigger | Endpoint | Kondisi Server | Isi Pesan |
+| Trigger | Endpoint | Template yang Digunakan | Keterangan |
 |---|---|---|---|
-| Order baru dibuat | `POST /api/laundry` | Menggunakan `settings.waTemplateOrder` atau fallback default lengkap | Rincian multi-item, total biaya, estimasi selesai, dan tautan e-nota live tracking |
-| Status → SIAP_DIAMBIL | `PATCH /api/laundry/[id]` | Menggunakan `settings.waTemplate` atau fallback default | Pengumuman cucian selesai diambil dengan link e-nota |
+| Order baru dibuat | `POST /api/laundry` | `settings.waTemplateOrder` | Pesan dibentuk melalui `buildWhatsAppMessage()` dengan data pelanggan, invoice, rincian barang, total, estimasi, dan tautan tracking |
+| Status menjadi `SIAP_DIAMBIL` | `PATCH /api/laundry/[id]` | `settings.waTemplate` | Pesan dibentuk melalui `buildWhatsAppMessage()` dan dikirim ke nomor WhatsApp pelanggan |
+| Status menjadi `SEDANG_DICUCI` | `PATCH /api/laundry/[id]` | Belum digunakan untuk pengiriman otomatis | Field `waTemplateDicuci` tersedia di database, tetapi belum menjadi trigger notifikasi |
 
 ---
 
@@ -651,6 +651,8 @@ Aplikasi menggunakan **Fonnte** sebagai WhatsApp gateway melalui HTTP API.
       │            │               │                 │
       └────────────┴───────────────┴─────────────────┘
               (semua transisi dilakukan manual oleh admin)
+```
+
 ### Cara Kerja
 
 Aplikasi menggunakan **Fonnte** sebagai WhatsApp gateway melalui HTTP API.
@@ -696,12 +698,7 @@ FONNTE_API_TOKEN="token_anda_di_sini"
 
 ### Trigger Notifikasi
 
-| Kapan | Endpoint | Template yang Digunakan | Target |
-|---|---|---|---|
-| Order baru dibuat | `POST /api/laundry` | Pesan hardcoded (bukan dari `waTemplateOrder`) | Nomor WA pelanggan |
-| Status → `SIAP_DIAMBIL` | `PATCH /api/laundry/[id]` | Pesan hardcoded | Nomor WA pelanggan |
-
-> **Catatan:** Meskipun `Settings` memiliki field `waTemplateOrder`, `waTemplate`, dan `waTemplateDicuci`, pesan yang dikirim oleh API saat ini menggunakan template hardcoded — bukan template dari database. Template di halaman pengaturan tersimpan di database tetapi belum terintegrasi penuh dengan pengiriman WA di API.
+Pengiriman otomatis saat ini menggunakan template yang tersimpan di database untuk **order baru** (`waTemplateOrder`) dan status **Siap Diambil** (`waTemplate`). Template `waTemplateDicuci` sudah tersedia pada schema, tetapi belum digunakan sebagai pemicu notifikasi otomatis.
 
 ### Format Pesan Saat Order Dibuat
 
@@ -827,7 +824,7 @@ Progress bar menggunakan CSS gradient yang berubah berdasarkan nilai `step` dala
 ## 🎨 Design System
 
 ### Font
-- **Plus Jakarta Sans** — dimuat dari Google Fonts via `next/font/google`
+- **Plus Jakarta Sans** — dimuat melalui Google Fonts CDN dari `app/layout.tsx`
 - Weight: 400 (Regular), 500 (Medium), 600 (SemiBold), 700 (Bold), 800 (ExtraBold)
 - Variable CSS: `--font-jakarta`
 
@@ -1027,7 +1024,7 @@ npm start
 
 ## 🧪 Automated Testing & Backtest Suite
 
-Aplikasi telah dilengkapi dengan **53 pengujian otomatis komprehensif** yang memvalidasi integritas logika bisnis, formula tarif, siklus hidup database, dan endpoint keamanan:
+Repository menyediakan dua skrip pengujian otomatis untuk memeriksa logika bisnis, formula tarif, siklus hidup database, dan endpoint API. Jumlah skenario yang tercantum di bawah merupakan cakupan yang ditulis pada suite; jalankan ulang pengujian pada lingkungan lokal untuk memastikan hasil terkininya.
 
 ```bash
 # 1. Jalankan pengujian Unit, Formula Harga, Cache & Database Lifecycle (36 Test)
@@ -1048,7 +1045,7 @@ npx tsx tests/api_backtest.ts
 | **Template Notifikasi WA**| `tests/backtest.ts` | 5 | Interpolasi variabel pesan, case-insensitive regex, formatting nomor `wa.me` |
 | **Order Lifecycle (CRUD)** | `tests/backtest.ts` | 10 | Create order, transisi 4 status, cascade delete `OrderItem`, cleanup DB |
 | **Live HTTP & Security** | `tests/api_backtest.ts` | 17 | Root redirect, Login, Tracking publik, Auth Guard 401 (8 endpoint), modul XLSX & jsPDF |
-| **Total Test** | | **53 / 53** | **100% Lulus (Pass)** |
+| **Total skenario** | | **53** | **Hasil kelulusan perlu diverifikasi dengan menjalankan kedua suite** |
 
 ---
 
@@ -1104,12 +1101,8 @@ npx tsx tests/api_backtest.ts
 - [ ] Backup database otomatis terjadwal ke cloud storage
 - [ ] Statistik pelanggan paling sering mencuci (Top Customers)
 - [ ] Multi-role (Admin, Kasir, Operator)
-- [ ] Fitur cetak struk/nota fisik (thermal printer)
-- [ ] Automated testing (unit + integration + e2e)
-- [ ] Backup database otomatis terjadwal
-- [ ] Statistik pelanggan paling loyal / paling sering
 - [ ] Notifikasi reminder untuk laundry yang belum diambil
-- [ ] Multi-role (Admin, Kasir, Operator)
+- [ ] Penyempurnaan automated testing (unit, integration, dan end-to-end)
 
 ---
 
@@ -1121,7 +1114,7 @@ npx tsx tests/api_backtest.ts
 
 ## 👤 Author
 
-**[PERLU DIISI]**
+**Sandi Andriyanto**
 
 ---
 
