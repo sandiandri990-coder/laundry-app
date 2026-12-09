@@ -28,13 +28,17 @@ Pemilik/operator usaha laundry skala kecil-menengah yang ingin mendigitalisasi o
 
 **Nama Mitra:** Laundry Kusuma
 
-**Alamat:** Makamhaji, Kec. Kartasura, Kabupaten Sukoharjo, Jawa Tengah 57161.
+**Alamat:** Dusun I, Makamhaji, Kec. Kartasura, Kabupaten Sukoharjo, Jawa Tengah 57161.
+
+**Nomor Telepon:** +62 812-3380-0903
+
+**Jam Operasional:** Setiap hari, pukul 06.00–21.00 WIB.
 
 **Google Maps:** [Lihat Lokasi Laundry Kusuma](https://maps.app.goo.gl/paPqfDeFMNFrQGaZ7)
 
 **Deskripsi Mitra:**
 
-Laundry Kusuma merupakan usaha yang bergerak di bidang jasa laundry atau pencucian pakaian. Berlokasi di wilayah Makamhaji, Kartasura, Kabupaten Sukoharjo, Laundry Kusuma hadir untuk membantu memenuhi kebutuhan masyarakat dalam menjaga kebersihan dan perawatan pakaian sehari-hari.
+Laundry Kusuma merupakan usaha yang bergerak di bidang jasa pencucian dan perawatan pakaian yang berlokasi di Dusun I, Makamhaji, Kecamatan Kartasura, Kabupaten Sukoharjo, Jawa Tengah. Usaha ini melayani kebutuhan laundry masyarakat di sekitar Makamhaji dan wilayah Kartasura. Berdasarkan informasi pada profil Google Maps dan ulasan pelanggan, Laundry Kusuma dikenal dengan hasil cucian yang bersih dan wangi, pelayanan yang cepat, serta harga yang terjangkau. Dengan jam operasional setiap hari, Laundry Kusuma menjadi salah satu pilihan layanan laundry bagi masyarakat yang membutuhkan bantuan untuk mencuci dan merawat pakaian sehari-hari.
 
 ## 📸 Tampilan Aplikasi
 
