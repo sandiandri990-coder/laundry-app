@@ -24,6 +24,14 @@ Pemilik/operator usaha laundry skala kecil-menengah yang ingin mendigitalisasi o
 
 ---
 
+## 🤝 Mitra Usaha
+
+**Nama Mitra:** Laundry Kusuma
+
+**Lokasi:** Lihat lokasi mitra melalui Google Maps.
+
+**Google Maps:** [Lihat Lokasi Laundry Kusuma](https://maps.app.goo.gl/paPqfDeFMNFrQGaZ7)
+
 ## 📸 Tampilan Aplikasi
 
 Berikut beberapa tampilan dari aplikasi **Laundry Kusuma**.
