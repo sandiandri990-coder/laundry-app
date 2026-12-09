@@ -28,9 +28,13 @@ Pemilik/operator usaha laundry skala kecil-menengah yang ingin mendigitalisasi o
 
 **Nama Mitra:** Laundry Kusuma
 
-**Lokasi:** Lihat lokasi mitra melalui Google Maps.
+**Alamat:** Makamhaji, Kec. Kartasura, Kabupaten Sukoharjo, Jawa Tengah 57161.
 
 **Google Maps:** [Lihat Lokasi Laundry Kusuma](https://maps.app.goo.gl/paPqfDeFMNFrQGaZ7)
+
+**Deskripsi Mitra:**
+
+Laundry Kusuma merupakan usaha jasa laundry yang melayani kebutuhan pencucian pakaian pelanggan di wilayah Makamhaji, Kartasura, Kabupaten Sukoharjo. Pengembangan sistem informasi laundry ini bertujuan membantu mitra mengelola data pelanggan, transaksi, dan status pengerjaan laundry secara lebih terorganisir. Sistem ini juga menyediakan fitur pelacakan (tracking) agar pelanggan dapat memantau proses laundry dengan lebih mudah.
 
 ## 📸 Tampilan Aplikasi
 
