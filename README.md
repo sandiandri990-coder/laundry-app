@@ -34,7 +34,7 @@ Pemilik/operator usaha laundry skala kecil-menengah yang ingin mendigitalisasi o
 
 **Deskripsi Mitra:**
 
-Laundry Kusuma merupakan usaha jasa laundry yang melayani kebutuhan pencucian pakaian pelanggan di wilayah Makamhaji, Kartasura, Kabupaten Sukoharjo. Pengembangan sistem informasi laundry ini bertujuan membantu mitra mengelola data pelanggan, transaksi, dan status pengerjaan laundry secara lebih terorganisir. Sistem ini juga menyediakan fitur pelacakan (tracking) agar pelanggan dapat memantau proses laundry dengan lebih mudah.
+Laundry Kusuma merupakan usaha yang bergerak di bidang jasa laundry atau pencucian pakaian. Berlokasi di wilayah Makamhaji, Kartasura, Kabupaten Sukoharjo, Laundry Kusuma hadir untuk membantu memenuhi kebutuhan masyarakat dalam menjaga kebersihan dan perawatan pakaian sehari-hari.
 
 ## 📸 Tampilan Aplikasi
 
